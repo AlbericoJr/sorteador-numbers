@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#020202">
+  <title>Sorteador de Números online e gratuito · Numbers</title>
+  <meta name="description"
+    content="Defina o intervalo e a quantidade de números, clique em Sortear e veja os resultados na tela. Rápido, fácil e gratuito.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@500..800&family=Roboto+Mono:wght@500;700&family=Sora:wght@600..800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none">
+      <path d="M18.5 12L4.99997 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+        stroke-width="1.5" />
+      <path d="M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6" stroke="currentColor" stroke-linecap="round"
+        stroke-linejoin="round" stroke-width="1.5" />
+    </symbol>
+    <symbol id="icon-reload" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M12 11.5V12.5M13 12C13 12.5523 12.5523 13 12 13C11.4477 13 11 12.5523 11 12C11 11.4477 11.4477 11 12 11C12.5523 11 13 11.4477 13 12Z"
+        stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+      <path
+        d="M20.9451 13C20.9814 12.6717 21 12.338 21 12C21 7.02944 16.9706 3 12 3C9.17273 3 6.64996 4.30367 5 6.34267M3.05493 11C3.01863 11.3283 3 11.662 3 12C3 16.9706 7.02944 21 12 21C14.8273 21 17.35 19.6963 19 17.6573"
+        stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+      <path d="M8 7H7C5.58579 7 4.87868 7 4.43934 6.56066C4 6.12132 4 5.41421 4 4V3" stroke="currentColor"
+        stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+      <path d="M16 17H17C18.4142 17 19.1213 17 19.5607 17.4393C20 17.8787 20 18.5858 20 20V21" stroke="currentColor"
+        stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+    </symbol>
+    <symbol id="icon-faq" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M12 21.5C17.2467 21.5 21.5 17.2467 21.5 12C21.5 6.75329 17.2467 2.5 12 2.5C6.75329 2.5 2.5 6.75329 2.5 12C2.5 13.3377 2.66372 14.5604 3.1189 15.6954C3.81756 17.4374 3.68195 18.9241 2.5 20.5C3.86146 21.1644 5.86811 21.1419 7 20.0725C8.45323 20.9748 10.1636 21.5 12 21.5Z"
+        stroke="currentColor" stroke-linecap="square" stroke-linejoin="round" stroke-width="1.5" />
+      <path
+        d="M9.5 9.5C9.5 8.11929 10.6193 7 12 7C13.3807 7 14.5 8.11929 14.5 9.5C14.5 10.3569 14.0689 11.1131 13.4117 11.5636C12.7283 12.0319 12 12.6716 12 13.5"
+        stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+      <path
+        d="M12.125 16.75H12M12.25 16.75C12.25 16.8881 12.1381 17 12 17C11.8619 17 11.75 16.8881 11.75 16.75C11.75 16.6119 11.8619 16.5 12 16.5C12.1381 16.5 12.25 16.6119 12.25 16.75Z"
+        stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+    </symbol>
+    <symbol id="logo" viewBox="0 0 32 32" fill="none">
+      <g stroke="currentColor" stroke-width="2.4">
+        <circle cx="16" cy="9.5" r="6" />
+        <circle cx="16" cy="22.5" r="6" />
+        <circle cx="9.5" cy="16" r="6" />
+        <circle cx="22.5" cy="16" r="6" />
+      </g>
+      <circle cx="16" cy="16" r="2" fill="currentColor" />
+    </symbol>
+  </svg>
+  <div class="page">
+    <header class="header container">
+      <a class="logo" href="./" aria-label="Numbers — início"><svg aria-hidden="true">
+          <use href="#logo" />
+        </svg><span>Numbers</span></a>
+    </header>
+
+    <main class="hero container">
+      <div class="hero__head">
+        <p class="overline">Online - Gratuito</p>
+        <h1 class="display">Sorteador<br>de números</h1>
+      </div>
+
+      <div class="panel">
+        <form id="draw-form" class="view is-active" novalidate autocomplete="off">
+          <h2 class="label-md">Quero sortear:</h2>
+          <p class="desc">Defina o intervalo e a quantidade de números, clique em “Sortear” e veja os resultados na
+            tela. É rápido e fácil!</p>
+          <div class="fields">
+            <label class="field"><span class="field__label">Números</span><input class="field__input" id="count"
+                inputmode="numeric" pattern="[0-9]*" maxlength="3" value="2" aria-describedby="form-error"></label>
+            <label class="field"><span class="field__label">De</span><input class="field__input" id="min"
+                inputmode="numeric" pattern="[0-9]*" maxlength="7" value="1" aria-describedby="form-error"></label>
+            <label class="field"><span class="field__label">Até</span><input class="field__input" id="max"
+                inputmode="numeric" pattern="[0-9]*" maxlength="7" value="100" aria-describedby="form-error"></label>
+          </div>
+          <label class="switch">
+            <input type="checkbox" role="switch" id="unique" checked>
+            <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+            <span class="switch__text">Não repetir número</span>
+          </label>
+          <p class="form-error" id="form-error" role="alert"></p>
+          <button class="btn" type="submit"><span>Sortear</span><svg class="icon icon--arrow" aria-hidden="true">
+              <use href="#icon-arrow-right" />
+            </svg></button>
+        </form>
+
+        <section id="result" class="view view--result" aria-labelledby="result-title">
+          <h2 class="label-md" id="result-title" tabindex="-1">Resultado do sorteio</h2>
+          <p class="overline overline--sm" id="round">1º resultado</p>
+          <ol class="balls" id="balls" aria-label="Números sorteados"></ol>
+          <div class="result-actions" id="actions">
+            <button class="btn btn--again" id="again" type="button"><span>Sortear novamente</span><svg class="icon"
+                aria-hidden="true">
+                <use href="#icon-reload" />
+              </svg></button>
+            <button class="link" id="edit" type="button">Alterar configuração</button>
+          </div>
+          <p class="sr-only" id="live" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <section class="faq" aria-label="Perguntas frequentes">
+        <article class="faq__item">
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-faq" />
+          </svg>
+          <h2 class="faq__q">Como funciona o sorteador de números?</h2>
+          <p class="faq__a">O sorteador utiliza um algoritmo de geração aleatória para criar números dentro do intervalo
+            especificado pelo usuário.</p>
+        </article>
+        <article class="faq__item">
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-faq" />
+          </svg>
+          <h2 class="faq__q">Posso escolher o intervalo dos números?</h2>
+          <p class="faq__a">Sim, você pode definir os valores mínimo e máximo para o intervalo dos números sorteados.
+          </p>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="js/draw.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+
+</html>
